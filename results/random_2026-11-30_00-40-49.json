@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "METHOD": "random",
+  "SEEDS": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "EPISODES": 300,
+  "ALPHA": 0.01,
+  "GAMMA": 0.9,
+  "EPS_START": 1.0,
+  "EPS_END": 0.05,
+  "EPS_DECAY": 150,
+  "LINE_REWARD": 10,
+  "GAME_OVER": -20,
+  "MAX_PLACEMENTS": 500,
+  "EVAL_EVERY": 25,
+  "EVAL_GAMES": 5,
+  "RUN_NAME": "random"
+ },
+ "runs": {
+  "0": [
+   {
+    "episode": 0,
+    "lines": 0.0,
+    "placements": 18.2,
+    "reward": 9.8
+   }
+  ],
+  "1": [
+   {
+    "episode": 0,
+    "lines": 0.0,
+    "placements": 18.6,
+    "reward": 1.8
+   }
+  ],
+  "2": [
+   {
+    "episode": 0,
+    "lines": 0.0,
+    "placements": 15.6,
+    "reward": 11.4
+   }
+  ],
+  "3": [
+   {
+    "episode": 0,
+    "lines": 0.0,
+    "placements": 18.6,
+    "reward": 6.0
+   }
+  ],
+  "4": [
+   {
+    "episode": 0,
+    "lines": 0.0,
+    "placements": 19.4,
+    "reward": 6.8
+   }
+  ]
+ }
+}

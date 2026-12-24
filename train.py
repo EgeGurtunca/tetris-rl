@@ -17,7 +17,8 @@ from tetris_gymnasium.wrappers.observation import FeatureVectorObservation
 METHOD = "q"            # "q" (Q-learning), "sarsa", "random" or "heuristic"
 SEEDS = [0, 1, 2, 3, 4]
 EPISODES = 300          # training games per seed
-ALPHA = 0.01            # learning rate
+ALPHA = 0.01            # learning rate at the start
+ALPHA_END = ALPHA       # alpha goes down in a straight line to ALPHA_END over the training games (same = no decay)
 GAMMA = 0.9             # discount factor
 EPS_START = 1.0         # epsilon goes down from EPS_START to EPS_END
 EPS_END = 0.05          # during the first EPS_DECAY games
@@ -29,6 +30,8 @@ EVAL_EVERY = 25         # test the agent every EVAL_EVERY training games
 EVAL_GAMES = 5          # number of test games
 if METHOD == "q" or METHOD == "sarsa":
     RUN_NAME = f"{METHOD}_alpha{ALPHA}_gamma{GAMMA}"
+    if ALPHA_END != ALPHA:
+        RUN_NAME = f"{METHOD}_alpha{ALPHA}to{ALPHA_END}_gamma{GAMMA}"
 else:
     RUN_NAME = METHOD
 # ------------------------------------------
@@ -83,7 +86,7 @@ def q_values(w, feats, reward, ends):
     return reward + GAMMA * v
 
 
-def play(env, seed, w, eps=0.0, learn=None, rng=None):
+def play(env, seed, w, eps=0.0, learn=None, rng=None, alpha=0.0):
     # plays one game; if learn is "q" or "sarsa" it also updates w
     if rng is None:
         rng = np.random.default_rng(seed)
@@ -109,7 +112,7 @@ def play(env, seed, w, eps=0.0, learn=None, rng=None):
                 target = q[a]              # value of the action we really take
             else:
                 target = q[legal].max()    # value of the best action
-            w += ALPHA * (target - prev @ w) * prev
+            w += alpha * (target - prev @ w) * prev
 
         obs, _, done, _, info = env.step(a)
         total_lines += lines[a]
@@ -123,7 +126,7 @@ def play(env, seed, w, eps=0.0, learn=None, rng=None):
         if done:
             # the piece fit but the next piece had no space, so that board was a losing board
             if learn and prev is not None:
-                w += ALPHA * (GAME_OVER - prev @ w) * prev
+                w += alpha * (GAME_OVER - prev @ w) * prev
                 total_reward += GAME_OVER
             break
     return int(total_lines), step, float(total_reward)
@@ -171,7 +174,8 @@ def main():
         for ep in range(1, EPISODES + 1):
             # epsilon goes down in a straight line, then stays at EPS_END
             eps = EPS_START + min((ep - 1) / EPS_DECAY, 1.0) * (EPS_END - EPS_START)
-            play(env, seed * 100_000 + ep, w, eps, METHOD, rng)
+            alpha = ALPHA + (ep - 1) / max(EPISODES - 1, 1) * (ALPHA_END - ALPHA)
+            play(env, seed * 100_000 + ep, w, eps, METHOD, rng, alpha)
             if ep % EVAL_EVERY == 0:
                 result = evaluate(env, w, seed)
                 result["episode"] = ep

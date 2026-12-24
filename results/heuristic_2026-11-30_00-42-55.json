@@ -1,0 +1,66 @@
+{
+ "settings": {
+  "METHOD": "heuristic",
+  "SEEDS": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "EPISODES": 300,
+  "ALPHA": 0.01,
+  "GAMMA": 0.9,
+  "EPS_START": 1.0,
+  "EPS_END": 0.05,
+  "EPS_DECAY": 150,
+  "LINE_REWARD": 10,
+  "GAME_OVER": -20,
+  "MAX_PLACEMENTS": 500,
+  "EVAL_EVERY": 25,
+  "EVAL_GAMES": 5,
+  "RUN_NAME": "heuristic"
+ },
+ "runs": {
+  "0": [
+   {
+    "episode": 0,
+    "lines": 192.8,
+    "placements": 494.0,
+    "reward": 2842.0
+   }
+  ],
+  "1": [
+   {
+    "episode": 0,
+    "lines": 167.6,
+    "placements": 432.4,
+    "reward": 2404.4
+   }
+  ],
+  "2": [
+   {
+    "episode": 0,
+    "lines": 195.2,
+    "placements": 500.0,
+    "reward": 2764.0
+   }
+  ],
+  "3": [
+   {
+    "episode": 0,
+    "lines": 162.6,
+    "placements": 423.4,
+    "reward": 2377.4
+   }
+  ],
+  "4": [
+   {
+    "episode": 0,
+    "lines": 196.2,
+    "placements": 500.0,
+    "reward": 2990.0
+   }
+  ]
+ }
+}
