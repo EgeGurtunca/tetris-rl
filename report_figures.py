@@ -15,7 +15,8 @@ OUT = ROOT / "figures"
 
 def load(stem, long=False):
     folder = ROOT / "results" / "long" if long else ROOT / "results"
-    return json.loads(sorted(folder.glob(f"{stem}_2026*.json"))[-1].read_text())
+    # the time stamp starts with a digit, so "q_alpha0.01_gamma0.9" does not match the "_gameover0" files
+    return json.loads(sorted(folder.glob(f"{stem}_[0-9]*.json"))[-1].read_text())
 
 
 def curve(ax, stem, label):

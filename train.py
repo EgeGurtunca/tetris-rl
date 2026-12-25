@@ -32,6 +32,8 @@ if METHOD == "q" or METHOD == "sarsa":
     RUN_NAME = f"{METHOD}_alpha{ALPHA}_gamma{GAMMA}"
     if ALPHA_END != ALPHA:
         RUN_NAME = f"{METHOD}_alpha{ALPHA}to{ALPHA_END}_gamma{GAMMA}"
+    if GAME_OVER != -20:
+        RUN_NAME += f"_gameover{GAME_OVER}"
 else:
     RUN_NAME = METHOD
 # ------------------------------------------
@@ -125,9 +127,10 @@ def play(env, seed, w, eps=0.0, learn=None, rng=None, alpha=0.0):
 
         if done:
             # the piece fit but the next piece had no space, so that board was a losing board
-            if learn and prev is not None:
-                w += alpha * (GAME_OVER - prev @ w) * prev
+            if prev is not None:
                 total_reward += GAME_OVER
+                if learn:
+                    w += alpha * (GAME_OVER - prev @ w) * prev
             break
     return int(total_lines), step, float(total_reward)
 
@@ -200,7 +203,7 @@ def main():
 
     # also add one line to results/log.tsv
     log = out.parent / "log.tsv"
-    names = ["METHOD", "ALPHA", "GAMMA", "EPS_END", "EPS_DECAY", "LINE_REWARD", "GAME_OVER", "EPISODES", "SEEDS"]
+    names = ["METHOD", "ALPHA", "ALPHA_END", "GAMMA", "EPS_END", "EPS_DECAY", "LINE_REWARD", "GAME_OVER", "EPISODES", "SEEDS"]
     new_file = not log.exists()
     with open(log, "a", encoding="utf-8") as f:
         if new_file:

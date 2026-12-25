@@ -36,7 +36,7 @@ FAIL = "q_alpha0.01to0.001_gamma0.99"  # a run that collapsed
 
 def weights(run, episode):
     # w of TRAIN_SEED at a test point during training (saved every 25 games)
-    path = sorted((ROOT / "results").glob(f"{run}_*.json"))[-1]
+    path = sorted((ROOT / "results").glob(f"{run}_[0-9]*.json"))[-1]
     data = json.loads(path.read_text())
     curve = data["runs"][TRAIN_SEED]
     return [p["w"] for p in curve if p["episode"] == episode][0], data["settings"]["GAMMA"]
