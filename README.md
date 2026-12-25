@@ -243,15 +243,29 @@ over 5 seeds:
 
 ![Long test](figures/long.png)
 
-| Agent | Lines per game |
-|---|---|
-| Random | 0 |
-| Hand-tuned heuristic | 1432 ± 156 |
-| Q-learning, α 0.01 | 926 ± 525 |
-| SARSA, α 0.01 | 687 ± 408 |
-| SARSA, α 0.01, γ 0.99 | 1442 ± 308 |
-| SARSA, α 0.01 to 0.001 | 1528 ± 293 |
-| **Q-learning, α 0.01 to 0.001** | **1664 ± 167** |
+The figure shows a selection of the settings; the table has all of them.
+
+| Agent | α | γ | Game over | Lines per game |
+|---|---|---|---|---|
+| Random | | | | 0 |
+| Hand-tuned heuristic | | 0.9 | −20 | 1432 ± 156 |
+| Q-learning | 0.01 | 0.9 | −20 | 926 ± 525 |
+| SARSA | 0.01 | 0.9 | −20 | 687 ± 408 |
+| Q-learning | 0.001 | 0.9 | −20 | 61 ± 63 |
+| SARSA | 0.001 | 0.9 | −20 | 333 ± 603 |
+| Q-learning | 0.05 | 0.9 | −20 | 752 ± 597 |
+| SARSA | 0.05 | 0.9 | −20 | 469 ± 467 |
+| Q-learning | 0.01 | 0.99 | −20 | 784 ± 585 |
+| SARSA | 0.01 | 0.99 | −20 | 1442 ± 308 |
+| Q-learning | 0.01 | 0.9 | 0 | 273 ± 117 |
+| SARSA | 0.01 | 0.9 | 0 | 563 ± 625 |
+| **Q-learning** | **0.01 to 0.001** | **0.9** | **−20** | **1664 ± 167** |
+| **SARSA** | **0.01 to 0.001** | **0.9** | **−20** | **1528 ± 293** |
+| Q-learning | 0.01 to 0.001 | 0.99 | −20 | 33 ± 14 |
+| SARSA | 0.01 to 0.001 | 0.99 | −20 | 82 ± 54 |
+
+Where the std is larger than the mean, one seed pulls the average up: with α = 0.001 one SARSA seed clears 1540
+lines per game and the other four at most 47.
 
 The long test separates agents that look the same at the 500-piece limit. With constant α the final weights are a
 snapshot of a moving target, and the spread over seeds is large (Q-learning seeds range from 302 to 1564 lines).
