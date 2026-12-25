@@ -2,11 +2,11 @@
 
 CMP4501 Introduction to AI and Expert Systems, Fall 2026, course project, Group 15.
 
-| Name | Student No |
-|---|---|
-| Ege Gürtunca | 2202775 |
-| Efe Erel | 2201288 |
-| Ege Arda Tekin | 2365822 |
+| Name           | Student No |
+| -------------- | ---------- |
+| Ege Gürtunca  | 2202775    |
+| Efe Erel       | 2201288    |
+| Ege Arda Tekin | 2365822    |
 
 ## Abstract
 
@@ -48,14 +48,14 @@ and the piece is hard-dropped there. This lets the agent see the result of every
 
 **MDP formulation.**
 
-| | |
-|---|---|
-| State $s_t$ | the board (10 × 20 cells, filled or empty) and the current piece |
-| Actions $a_t$ | 40 placements: 10 columns × 4 rotations. Placements outside the walls are masked out, so the agent only chooses among legal ones |
-| Transition | the chosen placement is deterministic: the piece drops, full rows are cleared. Then the environment draws the next piece from a shuffled bag of the 7 pieces (each piece comes once per bag of 7, the library's default `BagRandomizer`), so $s_{t+1}$ is random but depends on the earlier pieces of the bag |
-| Reward $r_t$ | our own reward, see [section 3](#3-reward-and-penalty-design). The environment's built-in reward is not used |
-| Discount | $\gamma = 0.9$ (we also test 0.99) |
-| Termination | game over: the chosen placement does not fit under the top of the board, or the next piece has no space to spawn. Training and test games are also cut after 500 pieces; the long test cuts them after 5000 |
+|                 |                                                                                                                                                                                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| State $s_t$   | the board (10 × 20 cells, filled or empty) and the current piece                                                                                                                                                                                                                                                 |
+| Actions $a_t$ | 40 placements: 10 columns × 4 rotations. Placements outside the walls are masked out, so the agent only chooses among legal ones                                                                                                                                                                                 |
+| Transition      | the chosen placement is deterministic: the piece drops, full rows are cleared. Then the environment draws the next piece from a shuffled bag of the 7 pieces (each piece comes once per bag of 7, the library's default `BagRandomizer`), so $s_{t+1}$ is random but depends on the earlier pieces of the bag |
+| Reward $r_t$  | our own reward, see [section 3](#3-reward-and-penalty-design). The environment's built-in reward is not used                                                                                                                                                                                                       |
+| Discount        | $\gamma = 0.9$ (we also test 0.99)                                                                                                                                                                                                                                                                              |
+| Termination     | game over: the chosen placement does not fit under the top of the board, or the next piece has no space to spawn. Training and test games are also cut after 500 pieces; the long test cuts them after 5000                                                                                                       |
 
 **What the agent observes.** For every legal placement $a$, the wrapper gives the features of the board *after*
 that placement and after clearing full rows, called the afterstate $s'_a$. We use four numbers per afterstate:
@@ -102,10 +102,10 @@ $$
 This is the semi-gradient TD(0) update with linear function approximation. The two methods differ only in the
 target $y_t$:
 
-| Method | Target $y_t$ |
-|---|---|
-| Q-learning (off-policy) | $\max_{a} Q_w(s_{t+1}, a)$, the best next placement |
-| SARSA (on-policy) | $Q_w(s_{t+1}, a_{t+1})$, the next placement the ε-greedy agent actually takes |
+| Method                  | Target $y_t$                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| Q-learning (off-policy) | $\max_{a} Q_w(s_{t+1}, a)$, the best next placement                            |
+| SARSA (on-policy)       | $Q_w(s_{t+1}, a_{t+1})$, the next placement the ε-greedy agent actually takes |
 
 If the next piece cannot spawn, $s'_t$ was a losing board and the target is the game-over reward:
 $y_t = -20$. In code the difference between the two methods is one `if` in `play()` in [`train.py`](train.py).
@@ -123,6 +123,7 @@ $$
 $$
 
 **Baselines.**
+
 - *Random:* a uniformly random legal placement.
 - *Hand-tuned heuristic:* the same greedy rule with fixed weights $w = [-1, -4, -0.5, 0]$ on (height, holes,
   bumpiness, bias), chosen by hand. It does not learn.
@@ -225,24 +226,24 @@ In the long test Q-learning drops from 926 to 273; for SARSA (687 to 563) the sp
 **Test games of up to 500 pieces** (at most 200 lines), final evaluation after 300 training games, mean ± std
 over 5 seeds:
 
-| Agent | α | γ | Game over | Lines per game |
-|---|---|---|---|---|
-| Random | | | | 0.0 ± 0.0 (18 pieces per game) |
-| Hand-tuned heuristic | | 0.9 | −20 | 182.9 ± 14.6 |
-| Q-learning | 0.01 | 0.9 | −20 | 184.2 ± 12.7 |
-| SARSA | 0.01 | 0.9 | −20 | 176.2 ± 19.4 |
-| Q-learning | 0.001 | 0.9 | −20 | 49.6 ± 39.7 |
-| SARSA | 0.001 | 0.9 | −20 | 68.2 ± 65.7 |
-| Q-learning | 0.05 | 0.9 | −20 | 165.2 ± 32.6 |
-| SARSA | 0.05 | 0.9 | −20 | 160.2 ± 32.9 |
-| Q-learning | 0.01 | 0.99 | −20 | 178.6 ± 15.9 |
-| SARSA | 0.01 | 0.99 | −20 | 190.7 ± 12.9 |
-| Q-learning | 0.01 | 0.9 | 0 | 146.7 ± 25.7 |
-| SARSA | 0.01 | 0.9 | 0 | 156.7 ± 27.0 |
-| **Q-learning** | **0.01 to 0.001** | **0.9** | **−20** | **195.3 ± 1.3** |
-| **SARSA** | **0.01 to 0.001** | **0.9** | **−20** | **194.2 ± 2.6** |
-| Q-learning | 0.01 to 0.001 | 0.99 | −20 | 33.4 ± 15.3 |
-| SARSA | 0.01 to 0.001 | 0.99 | −20 | 70.3 ± 37.5 |
+| Agent                | α                      | γ            | Game over      | Lines per game                  |
+| -------------------- | ----------------------- | ------------- | -------------- | ------------------------------- |
+| Random               |                         |               |                | 0.0 ± 0.0 (18 pieces per game) |
+| Hand-tuned heuristic |                         | 0.9           | −20           | 182.9 ± 14.6                   |
+| Q-learning           | 0.01                    | 0.9           | −20           | 184.2 ± 12.7                   |
+| SARSA                | 0.01                    | 0.9           | −20           | 176.2 ± 19.4                   |
+| Q-learning           | 0.001                   | 0.9           | −20           | 49.6 ± 39.7                    |
+| SARSA                | 0.001                   | 0.9           | −20           | 68.2 ± 65.7                    |
+| Q-learning           | 0.05                    | 0.9           | −20           | 165.2 ± 32.6                   |
+| SARSA                | 0.05                    | 0.9           | −20           | 160.2 ± 32.9                   |
+| Q-learning           | 0.01                    | 0.99          | −20           | 178.6 ± 15.9                   |
+| SARSA                | 0.01                    | 0.99          | −20           | 190.7 ± 12.9                   |
+| Q-learning           | 0.01                    | 0.9           | 0              | 146.7 ± 25.7                   |
+| SARSA                | 0.01                    | 0.9           | 0              | 156.7 ± 27.0                   |
+| **Q-learning** | **0.01 to 0.001** | **0.9** | **−20** | **195.3 ± 1.3**          |
+| **SARSA**      | **0.01 to 0.001** | **0.9** | **−20** | **194.2 ± 2.6**          |
+| Q-learning           | 0.01 to 0.001           | 0.99          | −20           | 33.4 ± 15.3                    |
+| SARSA                | 0.01 to 0.001           | 0.99          | −20           | 70.3 ± 37.5                    |
 
 **Long test, games of up to 5000 pieces** (at most 2000 lines), final weights, 10 games per seed:
 
@@ -250,24 +251,24 @@ over 5 seeds:
 
 The figure shows a selection of the settings; the table has all of them.
 
-| Agent | α | γ | Game over | Lines per game |
-|---|---|---|---|---|
-| Random | | | | 0 |
-| Hand-tuned heuristic | | 0.9 | −20 | 1432 ± 156 |
-| Q-learning | 0.01 | 0.9 | −20 | 926 ± 525 |
-| SARSA | 0.01 | 0.9 | −20 | 687 ± 408 |
-| Q-learning | 0.001 | 0.9 | −20 | 61 ± 63 |
-| SARSA | 0.001 | 0.9 | −20 | 333 ± 603 |
-| Q-learning | 0.05 | 0.9 | −20 | 752 ± 597 |
-| SARSA | 0.05 | 0.9 | −20 | 469 ± 467 |
-| Q-learning | 0.01 | 0.99 | −20 | 784 ± 585 |
-| SARSA | 0.01 | 0.99 | −20 | 1442 ± 308 |
-| Q-learning | 0.01 | 0.9 | 0 | 273 ± 117 |
-| SARSA | 0.01 | 0.9 | 0 | 563 ± 625 |
+| Agent                | α                      | γ            | Game over      | Lines per game        |
+| -------------------- | ----------------------- | ------------- | -------------- | --------------------- |
+| Random               |                         |               |                | 0                     |
+| Hand-tuned heuristic |                         | 0.9           | −20           | 1432 ± 156           |
+| Q-learning           | 0.01                    | 0.9           | −20           | 926 ± 525            |
+| SARSA                | 0.01                    | 0.9           | −20           | 687 ± 408            |
+| Q-learning           | 0.001                   | 0.9           | −20           | 61 ± 63              |
+| SARSA                | 0.001                   | 0.9           | −20           | 333 ± 603            |
+| Q-learning           | 0.05                    | 0.9           | −20           | 752 ± 597            |
+| SARSA                | 0.05                    | 0.9           | −20           | 469 ± 467            |
+| Q-learning           | 0.01                    | 0.99          | −20           | 784 ± 585            |
+| SARSA                | 0.01                    | 0.99          | −20           | 1442 ± 308           |
+| Q-learning           | 0.01                    | 0.9           | 0              | 273 ± 117            |
+| SARSA                | 0.01                    | 0.9           | 0              | 563 ± 625            |
 | **Q-learning** | **0.01 to 0.001** | **0.9** | **−20** | **1664 ± 167** |
-| **SARSA** | **0.01 to 0.001** | **0.9** | **−20** | **1528 ± 293** |
-| Q-learning | 0.01 to 0.001 | 0.99 | −20 | 33 ± 14 |
-| SARSA | 0.01 to 0.001 | 0.99 | −20 | 82 ± 54 |
+| **SARSA**      | **0.01 to 0.001** | **0.9** | **−20** | **1528 ± 293** |
+| Q-learning           | 0.01 to 0.001           | 0.99          | −20           | 33 ± 14              |
+| SARSA                | 0.01 to 0.001           | 0.99          | −20           | 82 ± 54              |
 
 Where the std is larger than the mean, one seed pulls the average up: with α = 0.001 one SARSA seed clears 1540
 lines per game and the other four at most 47.
@@ -393,19 +394,19 @@ rests on the other three seeds: Q-learning is better in two of them and SARSA in
 **Learned weights.** Final weights of the best runs (α 0.01 to 0.001, γ = 0.9) on the features
 $[H/200,\ O/200,\ B/100,\ 1]$, next to the hand-picked heuristic weights. The last column is explained below.
 
-| Agent | Seed | Height | Holes | Bumpiness | Bias | Hole cost $\rho$ |
-|---|---|---|---|---|---|---|
-| Q-learning | 0 | 2.49 | −2.83 | −0.02 | 47.02 | 7.1 |
-| Q-learning | 1 | 2.29 | −3.18 | −0.07 | 48.37 | 6.2 |
-| Q-learning | 2 | 2.26 | −3.22 | −0.11 | 46.47 | 4.5 |
-| Q-learning | 3 | 1.06 | −3.25 | −0.27 | 46.39 | 4.1 |
-| Q-learning | 4 | 2.23 | −3.02 | −0.07 | 47.74 | 5.6 |
-| SARSA | 0 | 1.55 | −3.84 | −0.16 | 47.64 | 7.0 |
-| SARSA | 1 | 1.77 | −3.61 | −0.19 | 47.69 | 4.9 |
-| SARSA | 2 | 2.51 | −3.86 | −0.03 | 51.17 | 22.8 |
-| SARSA | 3 | 1.60 | −3.96 | −0.17 | 48.31 | 6.8 |
-| SARSA | 4 | 1.54 | −3.66 | −0.18 | 49.09 | 6.0 |
-| Heuristic | | −1 | −4 | −0.5 | 0 | 5.0 |
+| Agent      | Seed | Height | Holes  | Bumpiness | Bias  | Hole cost $\rho$ |
+| ---------- | ---- | ------ | ------ | --------- | ----- | ------------------ |
+| Q-learning | 0    | 2.49   | −2.83 | −0.02    | 47.02 | 7.1                |
+| Q-learning | 1    | 2.29   | −3.18 | −0.07    | 48.37 | 6.2                |
+| Q-learning | 2    | 2.26   | −3.22 | −0.11    | 46.47 | 4.5                |
+| Q-learning | 3    | 1.06   | −3.25 | −0.27    | 46.39 | 4.1                |
+| Q-learning | 4    | 2.23   | −3.02 | −0.07    | 47.74 | 5.6                |
+| SARSA      | 0    | 1.55   | −3.84 | −0.16    | 47.64 | 7.0                |
+| SARSA      | 1    | 1.77   | −3.61 | −0.19    | 47.69 | 4.9                |
+| SARSA      | 2    | 2.51   | −3.86 | −0.03    | 51.17 | 22.8               |
+| SARSA      | 3    | 1.60   | −3.96 | −0.17    | 48.31 | 6.8                |
+| SARSA      | 4    | 1.54   | −3.66 | −0.18    | 49.09 | 6.0                |
+| Heuristic  |      | −1    | −4    | −0.5     | 0     | 5.0                |
 
 Holes and bumpiness get negative weights, as expected. The height weight is **positive in all 10 runs**, while the
 heuristic uses −1. This looks wrong, but it hardly changes how the agent plays:
@@ -432,6 +433,7 @@ and recover, and the final agent depends on where training stopped. At γ = 0.9 
 improvement for both methods (long test: Q-learning goes from 926 to 1664, SARSA from 687 to 1528).
 
 **Where the agents fail.**
+
 - *Early training* (video): with near-random weights the agent piles pieces up and dies after 13 pieces, like
   the random agent.
 - *γ = 0.99 with decaying α* (video): performance falls in the middle of training and does not come back, and the
@@ -458,13 +460,13 @@ to the state.
 
 **AI use declaration.**
 
-| | |
-|---|---|
-| **AI tool(s) used** | Claude Code (Anthropic) [7] |
-| **Purpose of use** | We discussed and decided on the environment, the methods and the experiments as a group, directed the implementation, kept our own notes of the results and compared them with the log files, and checked the equations and the result tables (see the team contributions above). Under our direction, Claude Code was used to confirm our plan, write the training, plotting and video scripts, run and log the experiments, and draft this README, which we then reviewed. |
-| **Review and responsibility** | We declare that we have reviewed the content generated by artificial intelligence, made the necessary revisions, and are responsible for the accuracy and academic integrity of the submitted work. |
-| **Students' full names** | Ege Gürtunca, Efe Erel, Ege Arda Tekin |
-| **Date** | 25 December 2026 |
+|                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI tool(s) used**           | Claude Code (Anthropic) [7]                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Purpose of use**            | We discussed and decided on the environment, the methods and the experiments as a group, directed the implementation, kept our own notes of the results and compared them with the log files, and checked the equations and the result tables (see the team contributions above). Under our direction, Claude Code was used to confirm our plan, write the training, plotting and video scripts, run and log the experiments, and draft this README, which we then reviewed. |
+| **Review and responsibility** | We declare that we have reviewed the content generated by artificial intelligence, made the necessary revisions, and are responsible for the accuracy and academic integrity of the submitted work.                                                                                                                                                                                                                                                                          |
+| **Students' full names**      | Ege Gürtunca, Efe Erel, Ege Arda Tekin                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Date**                      | 25 December 2026                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ## 11. References
 
