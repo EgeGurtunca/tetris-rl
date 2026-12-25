@@ -1,7 +1,12 @@
 # Tetris with linear Q-learning and SARSA
 
-CMP4501 Introduction to AI and Expert Systems, Fall 2026, course project, Group 15:
-Ege Gürtunca, Efe Erel, Ege Arda Tekin.
+CMP4501 Introduction to AI and Expert Systems, Fall 2026, course project, Group 15.
+
+| Name | Student No |
+|---|---|
+| Ege Gürtunca | 2202775 |
+| Efe Erel | 2201288 |
+| Ege Arda Tekin | 2365822 |
 
 ## Abstract
 
