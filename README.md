@@ -290,25 +290,25 @@ their first 150 pieces.
 
 **Early training: Q-learning after 25 games.** It dies after 13 pieces without clearing a line.
 
-https://github.com/user-attachments/assets/caf36bab-86b0-4fb4-a0d6-523a0081b8e8
+https://github.com/user-attachments/assets/8d01eb28-9400-4a66-8d5b-8ea135ac1468
 
 **Middle: Q-learning after 50 games.** It clears lines steadily but dies after 3615 pieces (1433 lines).
 
-https://github.com/user-attachments/assets/f5b36885-7442-446d-ab95-d601783bc87b
+https://github.com/user-attachments/assets/6e147020-7bd5-47d8-b2b4-c186b427567f
 
 **Final: Q-learning after 300 games (α 0.01 to 0.001).** It plays all 5000 pieces (1997 lines).
 
-https://github.com/user-attachments/assets/3033122b-ca10-4c3a-ac0b-e27cc0fd7d70
+https://github.com/user-attachments/assets/5575be82-4ba7-4e00-9a23-b33a8ef8de71
 
 **Baselines.** The random agent dies after 16 pieces. The hand-tuned heuristic also plays all 5000 pieces.
 
-https://github.com/user-attachments/assets/b961a9c5-a4b9-461d-94a3-2e7f95547a1a
+https://github.com/user-attachments/assets/044652a0-e150-425e-8464-77435a518e01
 
-https://github.com/user-attachments/assets/3812dea2-b5e7-4b4e-83d0-c81fe432276e
+https://github.com/user-attachments/assets/ce5bbb25-b798-42c3-9efb-d02d44140fcf
 
 **Failure case: γ = 0.99 with decaying α.** The agent stacks pieces and dies after 97 pieces (24 lines).
 
-https://github.com/user-attachments/assets/171c11be-14db-46a9-b7c1-25ba1459cbd1
+https://github.com/user-attachments/assets/83ed893d-d3c9-4f00-9c99-eec30c5b3f3f
 
 The full games, one frame per piece, are in [`gifs/`](gifs/) as GIFs.
 
